@@ -1,0 +1,29 @@
+[
+    {
+        "deadline_iso": "2026-12-20T00:00:00",
+        "name": "Naive deadline (assumed UTC, warning)",
+        "prize_usd": 100
+    },
+    {
+        "deadline_iso": "next Friday-ish",
+        "name": "Invalid deadline (unknown urgency, row error)",
+        "prize_usd": 100
+    },
+    {
+        "deadline_iso": "2026-12-21T00:00:00Z",
+        "name": "Extra fields are ignored with a warning",
+        "notes": "ignored",
+        "prize_usd": 250,
+        "url": "https://example.invalid"
+    },
+    {
+        "deadline_iso": "2026-12-22T00:00:00+00:00",
+        "name": "Missing prize_usd (skipped with an error)"
+    },
+    {
+        "deadline_iso": "2026-12-23T00:00:00+00:00",
+        "entry_fee_usd": 2,
+        "name": "Fee exactly at the $2 line (allowed)",
+        "prize_usd": 500
+    }
+]

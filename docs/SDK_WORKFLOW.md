@@ -10,8 +10,11 @@
    `agent.run(prompt)` returns `result.text` / `result.session_id`.
 4. Session persists in `.openminion/state/` (`openminion sessions list`).
 5. Deterministic core (`classify`/`build_brief`) is pure Python:
-   urgency windows (closed/critical ≤24h/urgent ≤72h/soon ≤14d/later),
+   urgency windows (closed ≤0h/critical ≤24h/urgent ≤72h/soon ≤336h/
+   later, unknown for unparseable deadlines),
    blockers (entry fee > $2, upfront KYC, X-post requirement),
-   actionable-first sorting. Unit-tested offline (6 tests).
+   actionable-first sorting. Unit-tested offline (24 tests). Output is
+   a single JSON document; provider metadata is `N/A`/`called: false`
+   unless an agent run actually happened.
 6. Provider swap for a real model: `openminion setup --provider
    openrouter` (or `cortensor-portal`, `groq`, `ollama`); same code.
